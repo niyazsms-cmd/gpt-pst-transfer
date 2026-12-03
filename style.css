@@ -1,0 +1,123 @@
+/* Color Palette: Karnataka Red and Yellow Gradient */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.header {
+    background: linear-gradient(135deg, #b30000 30%, #ff6a00 100%);
+    color: white;
+    text-align: center;
+    padding: 24px 16px;
+}
+
+.header h1 {
+    font-size: 20px;
+    margin: 0 0 6px 0;
+    font-weight: 700;
+}
+
+.header h2 {
+    font-size: 16px;
+    margin: 0 0 4px 0;
+    font-weight: 600;
+}
+
+.header p {
+    font-size: 12px;
+    margin: 0;
+    opacity: 0.9;
+}
+
+.counter-banner {
+    background: linear-gradient(to right, #ffd700, #ffb700);
+    border: 3px double #b30000;
+    border-radius: 8px;
+    margin: 16px;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.counter-icon { font-size: 24px; }
+.counter-text { font-size: 14px; font-weight: bold; color: #b30000; }
+.counter-number { font-size: 28px; font-weight: 800; color: #b30000; }
+
+.container {
+    max-width: 500px;
+    margin: 0 auto 40px auto;
+    padding: 0 16px;
+}
+
+.tab-buttons {
+    display: flex;
+    background: #e9ecef;
+    border-radius: 25px;
+    padding: 4px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    flex: 1;
+    border: none;
+    padding: 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    background: #b30000;
+    color: white;
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.form-group {
+    margin-bottom: 16px;
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #444;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.radio-toggle {
+    display: flex;
+    gap: 20px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
