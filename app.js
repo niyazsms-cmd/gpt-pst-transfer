@@ -1,7 +1,14 @@
 const SUB_URL = "https://rpbbkjadwuxmgaocrzmw.supabase.co"; 
 const SUB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJwYmJramFkd3V4bWdhb2Nyem13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTA3NjMsImV4cCI6MjExMTg4Njc2M30.ZBJQ2KMmGctBX_RK3tT9sdmJYEuQFqeTK3HzK5NoIyA";
 
-const supabase = window.supabase.createClient(SUB_URL, SUB_KEY);
+let sbClient = null;
+try {
+    if (window.supabase) {
+        sbClient = window.supabase.createClient(SUB_URL, SUB_KEY);
+    }
+} catch (err) {
+    console.error("Supabase init error:", err);
+}
 
 const districtsData = {
     "Bagalkot": ["Badami", "Bagalkot", "Bilgi", "Hunagund", "Jamkhandi", "Mudhol", "Guledgudda", "Ilkal", "Rabkavi Banhatti"],
@@ -49,7 +56,10 @@ document.addEventListener("DOMContentLoaded", () => {
     handleTypeChange('search');
     fetchTeachers();
 
-    document.getElementById("reg-form").addEventListener("submit", handleRegister);
+    const regForm = document.getElementById("reg-form");
+    if (regForm) {
+        regForm.addEventListener("submit", handleRegister);
+    }
 });
 
 function switchTab(tab) {
@@ -68,7 +78,8 @@ function switchTab(tab) {
 
 function handleTypeChange(context) {
     if (context === 'reg') {
-        const type = document.querySelector('input[name="teacher_type"]:checked').value;
+        const checkedRadio = document.querySelector('input[name="teacher_type"]:checked');
+        const type = checkedRadio ? checkedRadio.value : 'GPT';
         const subSelect = document.getElementById("subject");
         subSelect.innerHTML = '<option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select)</option>';
         
@@ -120,6 +131,7 @@ function populateTaluks(distId, talukId) {
 
 async function handleRegister(e) {
     e.preventDefault();
+    if (!sbClient) return alert("Database connection error!");
     
     const teacherData = {
         teacher_type: document.querySelector('input[name="teacher_type"]:checked').value,
@@ -136,7 +148,7 @@ async function handleRegister(e) {
         edit_pin: document.getElementById("edit_pin").value
     };
 
-    const { error } = await supabase.from('teachers').insert([teacherData]);
+    const { error } = await sbClient.from('teachers').insert([teacherData]);
 
     if (error) {
         alert("ಅಪಯಶಸ್ವಿ / Fail: " + error.message);
@@ -150,7 +162,8 @@ async function handleRegister(e) {
 }
 
 async function fetchTeachers() {
-    const { data, error } = await supabase.from('teachers').select('*').order('created_at', { ascending: false });
+    if (!sbClient) return;
+    const { data, error } = await sbClient.from('teachers').select('*').order('created_at', { ascending: false });
     if (!error && data) {
         teachersData = data;
         document.getElementById("total-teachers").textContent = data.length;
@@ -228,9 +241,9 @@ async function handleDelete() {
     const pin = document.getElementById("input_pin").value;
     if (!pin) return alert("PIN ಹಾಕಿ (Enter PIN)");
 
-    const { data } = await supabase.from('teachers').select('edit_pin').eq('id', selectedTeacherForAction).single();
+    const { data } = await sbClient.from('teachers').select('edit_pin').eq('id', selectedTeacherForAction).single();
     if (data && data.edit_pin === pin) {
-        const { error } = await supabase.from('teachers').delete().eq('id', selectedTeacherForAction);
+        const { error } = await sbClient.from('teachers').delete().eq('id', selectedTeacherForAction);
         if (!error) {
             alert("ಅಳಿಸಲಾಗಿದೆ / Deleted Successfully!");
             closeModal();
