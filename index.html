@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karnataka GPT & PST Teacher Transfer Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Supabase JS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- Red & Orange Header same as photo -->
+    <div class="header">
+        <h1>ಕರ್ನಾಟಕ GPT (6-8) & PST (1-5)</h1>
+        <h2>ಪರಸ್ಪರ ವರ್ಗಾವಣೆ ಸಂಪರ್ಕ ಸೇತು</h2>
+        <p>ಪರಸ್ಪರ ವರ್ಗಾವಣೆಗೆ ಶಿಕ್ಷಕರನ್ನು ಹುಡುಕಲು ಸಹಾಯಿಕ</p>
+    </div>
+
+    <!-- Live Counter Banner -->
+    <div class="counter-banner">
+        <div class="counter-icon">👥</div>
+        <div class="counter-text">ಒಟ್ಟು ನೋಂದಾಯಿತ ಶಿಕ್ಷಕರು:</div>
+        <div class="counter-number" id="total-teachers">0</div>
+    </div>
+
+    <div class="container">
+        <!-- Register & Search Tabs -->
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="switchTab('register')" id="tab-reg">1. ನೋಂದಣಿ (Register)</button>
+            <button class="tab-btn" onclick="switchTab('search')" id="tab-src">2. ಹುಡುಕಿ (Search)</button>
+        </div>
+
+        <!-- 1. REGISTRATION FORM TAB -->
+        <div id="register-tab" class="tab-content active">
+            <form id="reg-form">
+                <div class="form-group toggle-group">
+                    <label>ಶಿಕ್ಷಕರ ಶ್ರೇಣಿ (Select Teacher Type) *</label>
+                    <div class="radio-toggle">
+                        <label class="radio-label">
+                            <input type="radio" name="teacher_type" value="GPT" checked onchange="handleTypeChange('reg')"> GPT (6-8)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="teacher_type" value="PST" onchange="handleTypeChange('reg')"> PST (1-5)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>ಶಿಕ್ಷಕರ ಹೆಸರು (Teacher Name) *</label>
+                    <input type="text" id="teacher_name" required placeholder="ಹೆಸರನ್ನು ನಮೂದಿಸಿ">
+                </div>
+
+                <div class="form-group">
+                    <label>ವಾಟ್ಸಾಪ್ ಸಂಖ್ಯೆ (WhatsApp Number) *</label>
+                    <input type="tel" id="whatsapp" required pattern="[0-9]{10}" placeholder="10 Digit Mobile Number">
+                </div>
+
+                <div class="form-group">
+                    <label>ಪ್ರಸ್ತುತ ಶಾಲೆಯ ಹೆಸರು ಮತ್ತು ಕ್ಲಸ್ಟರ್ (Current School Name & Cluster) *</label>
+                    <input type="text" id="current_school" required placeholder="ಶಾಲೆಯ ಹೆಸರು">
+                </div>
+
+                <div class="form-group">
+                    <label>ಬ್ಯಾಚ್ ವರ್ಷ (Batch Year)</label>
+                    <select id="batch_year">
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select)</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021 & Before</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ಬೋಧನಾ ಮಾಧ್ಯಮ (Medium) *</label>
+                    <select id="medium" required>
+                        <option value="Kannada">Kannada</option>
+                        <option value="Urdu">Urdu</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ವಿಷಯ (Subject) *</label>
+                    <select id="subject" required>
+                        <!-- Dynamic list populated by javascript -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ಪ್ರಸ್ತುತ ಜಿಲ್ಲೆ (Current District) *</label>
+                    <select id="current_district" required onchange="populateTaluks('current_district', 'current_taluk')">
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ಪ್ರಸ್ತುತ ತಾಲೂಕು (Current Taluk) *</label>
+                    <select id="current_taluk" required>
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ಬಯಸುವ ಜಿಲ್ಲೆ (Preferred District) *</label>
+                    <select id="preferred_district" required onchange="populateTaluks('preferred_district', 'preferred_taluk')">
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ಬಯಸುವ ತಾಲೂಕು (Preferred Taluk) *</label>
+                    <select id="preferred_taluk" required>
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ಬದಲಾವಣೆ PIN (Create Edit/Delete PIN - 4 Digits) *</label>
+                    <input type="password" id="edit_pin" required maxlength="4" pattern="[0-9]{4}" placeholder="eg. 1234">
+                </div>
+
+                <button type="submit" class="submit-btn">ನೋಂದಾಯಿಸಿ (Register)</button>
+            </form>
+        </div>
+
+        <!-- 2. SEARCH TAB -->
+        <div id="search-tab" class="tab-content">
+            <div class="search-filters">
+                <div class="form-group">
+                    <label>ಶಿಕ್ಷಕರ ಶ್ರೇಣಿ (Teacher Type)</label>
+                    <select id="search_type" onchange="handleTypeChange('search')">
+                        <option value="GPT">GPT (6-8)</option>
+                        <option value="PST">PST (1-5)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ಪ್ರಸ್ತುತ ಜಿಲ್ಲೆ (Current District)</label>
+                    <select id="search_current" onchange="filterData()">
+                        <option value="">ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು (All)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>ಬಯಸುವ ಜಿಲ್ಲೆ (Preferred District)</label>
+                    <select id="search_preferred" onchange="filterData()">
+                        <option value="">ಎಲ್ಲಾ ಬಯಸುವ ಜಿಲ್ಲೆಗಳು (All)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="search-subject-wrapper">
+                    <label>ವಿಷಯ (Subject)</label>
+                    <select id="search_subject" onchange="filterData()">
+                        <option value="">ಎಲ್ಲಾ ವಿಷಯಗಳು (All)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="teachers-list" class="teachers-list">
+                <p style="text-align: center;">ಶಿಕ್ಷಕರನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup for Edit/Delete actions -->
+    <div id="action-modal" class="modal">
+        <div class="modal-content">
+            <h3>ಬದಲಾವಣೆ / ಅಳಿಸು (Edit / Delete)</h3>
+            <p id="action-teacher-name"></p>
+            <input type="password" id="input_pin" maxlength="4" placeholder="ನಿಮ್ಮ 4-ಅಂಕಿಯ PIN ಹಾಕಿ">
+            <div class="modal-actions">
+                <button onclick="handleDelete()" class="delete-btn">ಅಳಿಸಿ (Delete)</button>
+                <button onclick="closeModal()">ರದ್ದು ಮಾಡಿ (Cancel)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+# gpt-pst-transfer
