@@ -1,27 +1,31 @@
-/* Color Palette: Karnataka Red and Yellow Gradient */
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #f8f9fa;
+    background-color: #f4f6f9;
     color: #333;
+    overflow-x: hidden;
 }
 
 .header {
     background: linear-gradient(135deg, #b30000 30%, #ff6a00 100%);
     color: white;
     text-align: center;
-    padding: 24px 16px;
+    padding: 20px 12px;
 }
 
 .header h1 {
-    font-size: 20px;
+    font-size: 19px;
     margin: 0 0 6px 0;
     font-weight: 700;
 }
 
 .header h2 {
-    font-size: 16px;
+    font-size: 15px;
     margin: 0 0 4px 0;
     font-weight: 600;
 }
@@ -35,44 +39,48 @@ body {
 .counter-banner {
     background: linear-gradient(to right, #ffd700, #ffb700);
     border: 3px double #b30000;
-    border-radius: 8px;
-    margin: 16px;
-    padding: 12px;
+    border-radius: 10px;
+    margin: 14px auto;
+    max-width: 468px;
+    width: calc(100% - 24px);
+    padding: 10px 12px;
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.08);
 }
 
-.counter-icon { font-size: 24px; }
-.counter-text { font-size: 14px; font-weight: bold; color: #b30000; }
-.counter-number { font-size: 28px; font-weight: 800; color: #b30000; }
+.counter-icon { font-size: 22px; }
+.counter-text { font-size: 13px; font-weight: bold; color: #b30000; }
+.counter-number { font-size: 24px; font-weight: 800; color: #b30000; }
 
 .container {
-    max-width: 500px;
-    margin: 0 auto 40px auto;
-    padding: 0 16px;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto 30px auto;
+    padding: 0 12px;
 }
 
 .tab-buttons {
     display: flex;
-    background: #e9ecef;
+    background: #e2e6ea;
     border-radius: 25px;
     padding: 4px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .tab-btn {
     flex: 1;
     border: none;
-    padding: 12px;
+    padding: 11px 8px;
     border-radius: 20px;
     font-size: 13px;
     font-weight: bold;
     cursor: pointer;
     background: transparent;
-    transition: all 0.3s ease;
+    color: #333;
+    transition: all 0.2s ease;
 }
 
 .tab-btn.active {
@@ -84,11 +92,11 @@ body {
 .tab-content.active { display: block; }
 
 .form-group {
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     background: white;
     padding: 12px;
-    border-radius: 12px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
 }
 
 .form-group label {
@@ -104,13 +112,14 @@ body {
     padding: 10px;
     border: 1px solid #ced4da;
     border-radius: 8px;
-    font-size: 14px;
-    box-sizing: border-box;
+    font-size: 15px;
+    background-color: #fff;
 }
 
 .radio-toggle {
     display: flex;
     gap: 20px;
+    padding-top: 4px;
 }
 
 .radio-label {
@@ -120,4 +129,109 @@ body {
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
+}
+
+.radio-label input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+.submit-btn {
+    width: 100%;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+.registered-box {
+    background: #e8f8ee;
+    border: 2px solid #28a745;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 18px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+}
+
+.registered-box h3 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    color: #1e7e34;
+}
+
+.registered-box p {
+    margin: 6px 0;
+    font-size: 13px;
+    color: #222;
+}
+
+.search-go-btn {
+    width: 100%;
+    background-color: #b30000;
+    color: white;
+    border: none;
+    padding: 11px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.teacher-card {
+    background: white;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: white;
+}
+.badge.GPT { background-color: #b30000; }
+.badge.PST { background-color: #007bff; }
+
+.card-details p {
+    font-size: 13px;
+    margin: 5px 0;
+    line-height: 1.4;
+}
+
+.whatsapp-btn {
+    display: block;
+    text-align: center;
+    background-color: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 11px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 10px;
 }
