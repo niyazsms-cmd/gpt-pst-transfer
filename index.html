@@ -108,43 +108,56 @@
                 <button type="submit" class="submit-btn">ನೋಂದಾಯಿಸಿ (Register)</button>
             </form>
 
-            <!-- Registration aadamele mahiti kanuva box -->
+            <!-- Registration aadamele mahiti mattu Delete button kanuva box -->
             <div id="registered-preview" class="registered-box" style="display: none;">
                 <h3>✅ ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ! (Registered Details)</h3>
                 <div id="registered-details-content"></div>
-                <button type="button" class="search-go-btn" onclick="switchTab('search')">🔍 ಶಿಕ್ಷಕರನ್ನು ಹುಡುಕಿ (Go to Search)</button>
+                <div style="display: flex; gap: 10px; margin-top: 12px;">
+                    <button type="button" class="search-go-btn" style="margin-top: 0;" onclick="switchTab('search')">🔍 ಹುಡುಕಿ (Search)</button>
+                    <button type="button" id="preview-delete-btn" style="background-color: #dc3545; color: white; border: none; padding: 11px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; flex: 1;">🗑️ ಅಳಿಸಿ (Delete)</button>
+                </div>
             </div>
         </div>
 
-        <!-- 2. SEARCH TAB -->
+        <!-- 2. SEARCH TAB (Nimage bekada kramadalli) -->
         <div id="search-tab" class="tab-content">
             <div class="search-filters">
                 <div class="form-group">
-                    <label>ಶಿಕ್ಷಕರ ಶ್ರೇಣಿ (Teacher Type)</label>
+                    <label>1. ಶಿಕ್ಷಕರ ಶ್ರೇಣಿ (Teacher Type)</label>
                     <select id="search_type" onchange="handleTypeChange('search')">
                         <option value="GPT">GPT (6-8)</option>
                         <option value="PST">PST (1-5)</option>
                     </select>
                 </div>
 
-                <div class="form-group">
-                    <label>ಪ್ರಸ್ತುತ ಜಿಲ್ಲೆ (Current District)</label>
-                    <select id="search_current" onchange="filterData()">
-                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select Current District)</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>ಬಯಸುವ ಜಿಲ್ಲೆ (Preferred District)</label>
-                    <select id="search_preferred" onchange="filterData()">
-                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select Preferred District)</option>
-                    </select>
-                </div>
-
                 <div class="form-group" id="search-subject-wrapper">
-                    <label>ವಿಷಯ (Subject)</label>
+                    <label>2. ವಿಷಯ (Subject)</label>
                     <select id="search_subject" onchange="filterData()">
                         <option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select Subject)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>3. ಬೋಧನಾ ಮಾಧ್ಯಮ (Medium)</label>
+                    <select id="search_medium" onchange="filterData()">
+                        <option value="">ಎಲ್ಲಾ ಮಾಧ್ಯಮ (All Mediums)</option>
+                        <option value="Kannada">Kannada</option>
+                        <option value="English">English</option>
+                        <option value="Urdu">Urdu</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>4. ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಜಿಲ್ಲೆ (Your Current District)</label>
+                    <select id="search_current" onchange="filterData()">
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select Your Current District)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>5. ನೀವು ಬಯಸುವ ಜಿಲ್ಲೆ (Your Preferred District)</label>
+                    <select id="search_preferred" onchange="filterData()">
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select Your Preferred District)</option>
                     </select>
                 </div>
             </div>
