@@ -44,11 +44,25 @@ const districtsData = {
     "Yadgir": ["Yadgir", "Shahapur", "Shorapur", "Gurmitkal", "Hunsagi", "Vadagera"]
 };
 
-const gptSubjects = ["Language Kannada", "Language English", "Language Hindi", "Language Urdu", "Social Science", "PCM Maths & Science", "CBZ Science"];
-const pstSubjects = ["Kannada", "English", "Maths", "EVS", "Urdu"];
+const gptSubjects = [
+    "GPT Kannada",
+    "GPT English",
+    "GPT Hindi",
+    "GPT Urdu",
+    "GPT Social Science",
+    "GPT Maths Science",
+    "GPT Biology"
+];
+
+const pstSubjects = [
+    "PST Kannada",
+    "PST English",
+    "PST Maths",
+    "PST EVS",
+    "PST Urdu"
+];
 
 let teachersData = [];
-let selectedTeacherForAction = null;
 
 document.addEventListener("DOMContentLoaded", () => {
     populateDistricts();
@@ -138,14 +152,14 @@ async function handleRegister(e) {
         name: document.getElementById("teacher_name").value.trim(),
         whatsapp: document.getElementById("whatsapp").value.trim(),
         current_school: document.getElementById("current_school").value.trim(),
-        batch_year: document.getElementById("batch_year").value,
+        batch_year: document.getElementById("batch_year").value.trim(),
         medium: document.getElementById("medium").value,
         subject: document.getElementById("subject").value,
         current_district: document.getElementById("current_district").value,
         current_taluk: document.getElementById("current_taluk").value,
         preferred_district: document.getElementById("preferred_district").value,
         preferred_taluk: document.getElementById("preferred_taluk").value,
-        edit_pin: document.getElementById("edit_pin").value
+        edit_pin: "0000"
     };
 
     const { error } = await sbClient.from('teachers').insert([teacherData]);
@@ -153,12 +167,26 @@ async function handleRegister(e) {
     if (error) {
         alert("ಅಪಯಶಸ್ವಿ / Fail: " + error.message);
     } else {
-        alert("ಯಶಸ್ವಿಯಾಗಿ ನೋಂದಾಯಿಸಲಾಗಿದೆ! Registered Successfully!");
+        showRegisteredPreview(teacherData);
         document.getElementById("reg-form").reset();
         handleTypeChange('reg');
         fetchTeachers();
-        switchTab('search');
     }
+}
+
+function showRegisteredPreview(t) {
+    const previewBox = document.getElementById("registered-preview");
+    const content = document.getElementById("registered-details-content");
+    content.innerHTML = `
+        <p>👤 <b>ಹೆಸರು (Name):</b> ${t.name} (${t.teacher_type})</p>
+        <p>📱 <b>WhatsApp:</b> ${t.whatsapp}</p>
+        <p>📚 <b>ವಿಷಯ / ಮಾಧ್ಯಮ:</b> ${t.subject} (${t.medium} Medium)</p>
+        ${t.batch_year ? `<p>📅 <b>Batch Year:</b> ${t.batch_year}</p>` : ''}
+        <p>📍 <b>ಪ್ರಸ್ತುತ (Current):</b> ${t.current_district}, ${t.current_taluk} (${t.current_school})</p>
+        <p>🎯 <b>ಬಯಸುವ (Preferred):</b> ${t.preferred_district}, ${t.preferred_taluk}</p>
+    `;
+    previewBox.style.display = "block";
+    previewBox.scrollIntoView({ behavior: "smooth" });
 }
 
 async function fetchTeachers() {
@@ -209,7 +237,6 @@ function displayTeachers(list) {
         card.innerHTML = `
             <div class="card-header">
                 <h3>${t.name} <span class="badge ${t.teacher_type}">${t.teacher_type}</span></h3>
-                <span class="edit-link" onclick="openActionModal('${t.id}', '${t.name}')">✏️ Delete</span>
             </div>
             <div class="card-details">
                 <p>📍 <b>Current:</b> ${t.current_district}, ${t.current_taluk} (${t.current_school})</p>
@@ -223,35 +250,4 @@ function displayTeachers(list) {
         `;
         container.appendChild(card);
     });
-}
-
-function openActionModal(id, name) {
-    selectedTeacherForAction = id;
-    document.getElementById("action-teacher-name").textContent = name;
-    document.getElementById("action-modal").style.display = "block";
-}
-
-function closeModal() {
-    document.getElementById("action-modal").style.display = "none";
-    document.getElementById("input_pin").value = "";
-    selectedTeacherForAction = null;
-}
-
-async function handleDelete() {
-    const pin = document.getElementById("input_pin").value;
-    if (!pin) return alert("PIN ಹಾಕಿ (Enter PIN)");
-
-    const { data } = await sbClient.from('teachers').select('edit_pin').eq('id', selectedTeacherForAction).single();
-    if (data && data.edit_pin === pin) {
-        const { error } = await sbClient.from('teachers').delete().eq('id', selectedTeacherForAction);
-        if (!error) {
-            alert("ಅಳಿಸಲಾಗಿದೆ / Deleted Successfully!");
-            closeModal();
-            fetchTeachers();
-        } else {
-            alert("ಅಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ / Delete Failed.");
-        }
-    } else {
-        alert("ತಪ್ಪು PIN (Incorrect PIN!)");
-    }
 }
