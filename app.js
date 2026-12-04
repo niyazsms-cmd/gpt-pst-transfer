@@ -94,25 +94,56 @@ function switchTab(tab) {
 
 function handleTypeChange(context) {
     if (context === 'reg') {
-        const checkedRadio = document.querySelector('input[name="teacher_type"]:checked');
-        const type = checkedRadio ? checkedRadio.value : 'GPT';
+        const type = document.getElementById("teacher_type").value;
+        const fieldset = document.getElementById("reg-fields-lock");
         const subSelect = document.getElementById("subject");
         subSelect.innerHTML = '<option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select)</option>';
         
+        if (!type) {
+            fieldset.disabled = true;
+            return;
+        }
+        
+        fieldset.disabled = false;
         const subjects = (type === 'GPT') ? gptSubjects : pstSubjects;
         subjects.forEach(sub => {
             subSelect.add(new Option(sub.label, sub.value));
         });
     } else {
         const type = document.getElementById("search_type").value;
+        const fieldset = document.getElementById("search-fields-lock");
         const subSelect = document.getElementById("search_subject");
-        subSelect.innerHTML = '<option value="">ಎಲ್ಲಾ ವಿಷಯಗಳು (All Subjects)</option>';
+        subSelect.innerHTML = '<option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select)</option>';
 
+        if (!type) {
+            fieldset.disabled = true;
+            filterData();
+            return;
+        }
+
+        fieldset.disabled = false;
         const subjects = (type === 'GPT') ? gptSubjects : pstSubjects;
         subjects.forEach(sub => {
             subSelect.add(new Option(sub.label, sub.value));
         });
         filterData();
+    }
+}
+
+function validateBatchYear(input) {
+    const errEl = document.getElementById("batch-error");
+    const valStr = input.value.trim();
+    if (!valStr) {
+        errEl.style.display = "none";
+        return false;
+    }
+    const yr = parseInt(valStr, 10);
+    if (valStr.length !== 4 || isNaN(yr) || yr < 1998 || yr > 2025) {
+        errEl.style.display = "block";
+        return false;
+    } else {
+        errEl.style.display = "none";
+        return true;
     }
 }
 
@@ -150,22 +181,39 @@ function populateTaluks(distId, talukId) {
     }
 }
 
+function formatTaluk(tName) {
+    if (!tName || tName === "All") return "";
+    return tName.includes("ತಾಲೂಕು") ? tName : `${tName} ತಾಲೂಕು`;
+}
+
+function formatDistrict(dName) {
+    if (!dName) return "";
+    return dName.includes("ಜಿಲ್ಲೆ") ? dName : `${dName} ಜಿಲ್ಲೆ`;
+}
+
 async function handleRegister(e) {
     e.preventDefault();
     if (!sbClient) return alert("Database connection error!");
 
-    const batchYear = parseInt(document.getElementById("batch_year").value.trim(), 10);
-    if (isNaN(batchYear) || batchYear < 2000 || batchYear > 2025) {
-        alert("ದಯವಿಟ್ಟು ಬ್ಯಾಚ್ ವರ್ಷವನ್ನು 2000 ರಿಂದ 2025 ರ ಒಳಗೆ ನಮೂದಿಸಿ!");
+    const typeVal = document.getElementById("teacher_type").value;
+    if (!typeVal) {
+        alert("ಮೊದಲು PST ಅಥವಾ GPT ಆಯ್ಕೆ ಮಾಡಿ!");
+        return;
+    }
+
+    const batchInput = document.getElementById("batch_year");
+    if (!validateBatchYear(batchInput)) {
+        alert("Invalid Year! ದಯವಿಟ್ಟು 1998 ರಿಂದ 2025 ರ ಒಳಗೆ ಸರಿಯಾದ ವರ್ಷ ನಮೂದಿಸಿ.");
+        batchInput.focus();
         return;
     }
     
     const teacherData = {
-        teacher_type: document.querySelector('input[name="teacher_type"]:checked').value,
+        teacher_type: typeVal,
         name: document.getElementById("teacher_name").value.trim(),
         whatsapp: document.getElementById("whatsapp").value.trim(),
         current_school: document.getElementById("current_school").value.trim(),
-        batch_year: String(batchYear),
+        batch_year: batchInput.value.trim(),
         medium: document.getElementById("medium").value,
         subject: document.getElementById("subject").value,
         current_district: document.getElementById("current_district").value,
@@ -187,6 +235,7 @@ async function handleRegister(e) {
         
         renderMyEntries();
         document.getElementById("reg-form").reset();
+        document.getElementById("batch-error").style.display = "none";
         handleTypeChange('reg');
         fetchTeachers();
 
@@ -223,11 +272,19 @@ function renderMyEntries() {
 
     myEntries.forEach((t, idx) => {
         const subLabel = getSubjectDisplayLabel(t.subject);
+        const currTaluk = formatTaluk(t.current_taluk);
+        const currDist = formatDistrict(t.current_district);
+        const prefDist = formatDistrict(t.preferred_district);
+        const prefTaluk = (t.preferred_taluk && t.preferred_taluk !== "All") ? ` - ${formatTaluk(t.preferred_taluk)}` : "";
+
         const card = document.createElement("div");
         card.className = "my-entry-card";
         card.innerHTML = `
             <h3>${t.name}</h3>
-            <p class="my-entry-sub">${subLabel} • ${t.current_taluk}, ${t.current_district} → ${t.preferred_district}</p>
+            <p class="my-entry-sub">${subLabel} • Batch ${t.batch_year || '-'}</p>
+            <p class="my-entry-sub">📱 ಮೊಬೈಲ್: ${t.whatsapp || '-'}</p>
+            <p class="my-entry-sub">🏫 ಶಾಲೆ: ${t.current_school || '-'}</p>
+            <p class="my-entry-sub">📍 ${currTaluk}, ${currDist} → ${prefDist}${prefTaluk}</p>
             <div class="entry-actions">
                 <button type="button" class="matched-btn ${t.isMatched ? 'is-matched' : ''}" onclick="toggleMarkMatched(${idx})">
                     ${t.isMatched ? '✓ Matched ಆಗಿದೆ' : '✓ Mark as Matched'}
@@ -285,6 +342,12 @@ function filterData() {
     const container = document.getElementById("teachers-list");
     const resultsHeader = document.getElementById("results-header");
 
+    if (!type) {
+        resultsHeader.style.display = "none";
+        container.innerHTML = "<p style='text-align:center; font-weight:bold; color:#555;'>ಮೊದಲು ಶಿಕ್ಷಕರ ಶ್ರೇಣಿ (PST / GPT) ಆಯ್ಕೆ ಮಾಡಿ</p>";
+        return;
+    }
+
     if (!sub && !med && !myCurr && !myPref) {
         resultsHeader.style.display = "none";
         container.innerHTML = "<p style='text-align:center; font-weight:bold; color:#555;'>ದಯವಿಟ್ಟು ವಿಷಯ ಅಥವಾ ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ</p>";
@@ -328,7 +391,18 @@ function displayTeachers(list, myCurr, myPref) {
 
         const cleanSub = (t.subject || "").replace(/^GPT\s+|^PST\s+/i, "");
         const kanMed = getKannadaMedium(t.medium);
-        const prefTalukText = (t.preferred_taluk && t.preferred_taluk !== "All") ? ` - ${t.preferred_taluk}` : "";
+        
+        const currTalukFormatted = formatTaluk(t.current_taluk);
+        const currDistFormatted = formatDistrict(t.current_district);
+        const prefDistFormatted = formatDistrict(t.preferred_district);
+        
+        let prefTalukFormatted = "";
+        if (t.preferred_taluk && t.preferred_taluk !== "All") {
+            const talukParts = t.preferred_taluk.split(",").map(item => formatTaluk(item.trim())).filter(Boolean);
+            if (talukParts.length > 0) {
+                prefTalukFormatted = ` - ${talukParts.join(", ")}`;
+            }
+        }
 
         const card = document.createElement("div");
         card.className = "teacher-card";
@@ -340,8 +414,8 @@ function displayTeachers(list, myCurr, myPref) {
             <div class="card-details">
                 <p class="muted-line">ವಿಷಯ: ${cleanSub} | ಮಾಧ್ಯಮ: ${kanMed} • Batch ${t.batch_year || '-'}</p>
                 <p>🏫 ಶಾಲೆ / ಕ್ಲಸ್ಟರ್: ${t.current_school || '-'}</p>
-                <p>ಪ್ರಸ್ತುತ: ${t.current_taluk}, ${t.current_district}</p>
-                <p>ಬಯಸುವ: ${t.preferred_district}${prefTalukText}</p>
+                <p>ಪ್ರಸ್ತುತ: ${currTalukFormatted}, ${currDistFormatted}</p>
+                <p>ಬಯಸುವ: ${prefDistFormatted}${prefTalukFormatted}</p>
             </div>
             <a href="https://wa.me/91${t.whatsapp}?text=ನಮಸ್ಕಾರ%20${encodeURIComponent(t.name)},%20ಪರಸ್ಪರ%20ವರ್ಗಾವಣೆ%20(Mutual%20Transfer)%20ಪೋರ್ಟಲ್%20ಮೂಲಕ%20ನಿಮ್ಮ%20ವಿವರಗಳನ್ನು%20ನೋಡಿದೆ." target="_blank" class="whatsapp-btn">
                 WhatsApp ನಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ
