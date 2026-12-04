@@ -3,43 +3,44 @@
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', Roboto, Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #f4f6f9;
-    color: #333;
+    background-color: #f6f5f2;
+    color: #1f1f1f;
     overflow-x: hidden;
 }
 
 .header {
-    background: linear-gradient(135deg, #b30000 30%, #ff6a00 100%);
+    background: linear-gradient(135deg, #b8291c 20%, #e65c00 100%);
     color: white;
     text-align: center;
     padding: 20px 12px;
 }
 
 .header h1 {
-    font-size: 19px;
+    font-size: 20px;
     margin: 0 0 6px 0;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .header h2 {
-    font-size: 15px;
+    font-size: 16px;
     margin: 0 0 4px 0;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .header p {
-    font-size: 12px;
+    font-size: 13px;
     margin: 0;
-    opacity: 0.9;
+    font-weight: 600;
+    opacity: 0.95;
 }
 
 .counter-banner {
     background: linear-gradient(to right, #ffd700, #ffb700);
-    border: 3px double #b30000;
-    border-radius: 10px;
+    border: 3px double #b8291c;
+    border-radius: 12px;
     margin: 14px auto;
     max-width: 468px;
     width: calc(100% - 24px);
@@ -52,40 +53,40 @@ body {
 }
 
 .counter-icon { font-size: 22px; }
-.counter-text { font-size: 13px; font-weight: bold; color: #b30000; }
-.counter-number { font-size: 24px; font-weight: 800; color: #b30000; }
+.counter-text { font-size: 14px; font-weight: 800; color: #9e1b10; }
+.counter-number { font-size: 24px; font-weight: 900; color: #9e1b10; }
 
 .container {
     width: 100%;
     max-width: 480px;
-    margin: 0 auto 30px auto;
+    margin: 0 auto 24px auto;
     padding: 0 12px;
 }
 
 .tab-buttons {
     display: flex;
-    background: #e2e6ea;
-    border-radius: 25px;
-    padding: 4px;
+    gap: 8px;
     margin-bottom: 16px;
 }
 
 .tab-btn {
     flex: 1;
-    border: none;
-    padding: 11px 8px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: bold;
+    border: 1px solid #ddd;
+    padding: 13px 8px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 800;
     cursor: pointer;
-    background: transparent;
-    color: #333;
+    background: #ffffff;
+    color: #222;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.06);
     transition: all 0.2s ease;
 }
 
 .tab-btn.active {
-    background: #b30000;
+    background: #b8291c;
     color: white;
+    border-color: #b8291c;
 }
 
 .tab-content { display: none; }
@@ -94,144 +95,217 @@ body {
 .form-group {
     margin-bottom: 12px;
     background: white;
-    padding: 12px;
-    border-radius: 10px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    padding: 13px;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
 }
 
 .form-group label {
     display: block;
-    font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 6px;
-    color: #444;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #222;
 }
 
 .form-group input, .form-group select {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #ced4da;
-    border-radius: 8px;
-    font-size: 15px;
+    padding: 12px;
+    border: 1.5px solid #cfd4da;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #111;
     background-color: #fff;
 }
 
-.radio-toggle {
-    display: flex;
-    gap: 20px;
-    padding-top: 4px;
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: #b8291c;
 }
 
-.radio-label {
+/* ದೊಡ್ಡ GPT / PST ಬಟನ್ ಬಾಕ್ಸ್ */
+.type-selector-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.type-card {
+    cursor: pointer;
+    margin: 0 !important;
+}
+
+.type-card input[type="radio"] {
+    display: none;
+}
+
+.type-box {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
+    justify-content: center;
+    padding: 16px 10px;
+    border: 2px solid #cfd4da;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 900;
+    color: #333;
+    background: #f9f9f9;
+    text-align: center;
+    transition: all 0.2s ease;
 }
 
-.radio-label input[type="radio"] {
-    width: 18px;
-    height: 18px;
-    margin: 0;
+.type-card input[type="radio"]:checked + .type-box {
+    background: #fff3f1;
+    border-color: #b8291c;
+    color: #b8291c;
+    box-shadow: 0 3px 8px rgba(184, 41, 28, 0.18);
 }
 
 .submit-btn {
     width: 100%;
-    background-color: #28a745;
+    background-color: #c8321e;
     color: white;
     border: none;
-    padding: 14px;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 4px;
-}
-
-.registered-box {
-    background: #e8f8ee;
-    border: 2px solid #28a745;
+    padding: 15px;
     border-radius: 12px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 6px;
+    box-shadow: 0 3px 6px rgba(200, 50, 30, 0.25);
+}
+
+.section-heading {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin: 20px 0 12px 2px;
+}
+
+/* ನನ್ನ ನೋಂದಣಿಗಳು (My Entries) ಕಾರ್ಡ್ */
+.my-entry-card {
+    background: white;
+    border-radius: 14px;
     padding: 16px;
-    margin-top: 18px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+    margin-bottom: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.07);
+    border: 1px solid #ececec;
 }
 
-.registered-box h3 {
-    margin: 0 0 10px 0;
-    font-size: 16px;
-    color: #1e7e34;
+.my-entry-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #111;
 }
 
-.registered-box p {
-    margin: 6px 0;
-    font-size: 13px;
-    color: #222;
+.my-entry-sub {
+    margin: 0 0 14px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #444;
+    line-height: 1.5;
 }
 
-.search-go-btn {
-    width: 100%;
-    background-color: #b30000;
+.entry-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.matched-btn {
+    flex: 1;
+    background-color: #1b7e3c;
     color: white;
     border: none;
-    padding: 11px;
-    border-radius: 8px;
+    padding: 11px 8px;
+    border-radius: 10px;
     font-size: 14px;
-    font-weight: bold;
+    font-weight: 800;
     cursor: pointer;
-    margin-top: 10px;
 }
 
+.matched-btn.is-matched {
+    background-color: #4b5563;
+}
+
+.delete-entry-btn {
+    flex: 1;
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 11px 8px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* Search Results Card (ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ವಿನ್ಯಾಸದಂತೆ) */
 .teacher-card {
     background: white;
-    border-radius: 12px;
-    padding: 14px;
+    border-radius: 14px;
+    padding: 16px;
     margin-bottom: 14px;
-    box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.07);
+    border-left: 5px solid #b8291c;
 }
 
-.card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-}
-
-.card-header h3 {
-    margin: 0;
-    font-size: 16px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
-.badge {
-    font-size: 11px;
-    padding: 2px 7px;
-    border-radius: 4px;
+.match-badge {
+    display: inline-block;
+    background-color: #1b7e3c;
     color: white;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
 }
-.badge.GPT { background-color: #b30000; }
-.badge.PST { background-color: #007bff; }
+
+.match-badge.partial {
+    background-color: #d97706;
+}
+
+.teacher-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #111;
+}
 
 .card-details p {
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #2c2c2c;
     margin: 5px 0;
-    line-height: 1.4;
+    line-height: 1.45;
+}
+
+.card-details .muted-line {
+    color: #4a4a4a;
+    margin-bottom: 8px;
 }
 
 .whatsapp-btn {
     display: block;
     text-align: center;
-    background-color: #25D366;
+    background-color: #1b7e3c;
     color: white;
     text-decoration: none;
-    padding: 11px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: bold;
-    margin-top: 10px;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+.footer {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+    padding: 16px 14px 28px 14px;
+    border-top: 1px solid #e2dfd7;
+    margin-top: 20px;
+    line-height: 1.5;
 }
