@@ -24,57 +24,59 @@
     <div class="container">
         <div class="tab-buttons">
             <button class="tab-btn active" onclick="switchTab('register')" id="tab-reg">1. ನೋಂದಣಿ (Register)</button>
-            <button class="tab-btn" onclick="switchTab('search')" id="tab-src">2. ಹುಡುಕಿ (Search)</button>
+            <button class="tab-btn" onclick="switchTab('search')" id="tab-src">2. ಹುಡುಕಿರಿ (Search)</button>
         </div>
 
         <!-- 1. REGISTRATION FORM TAB -->
         <div id="register-tab" class="tab-content active">
             <form id="reg-form">
-                <div class="form-group toggle-group">
-                    <label>ಶಿಕ್ಷಕರ ಶ್ರೇಣಿ (Select Teacher Type) *</label>
-                    <div class="radio-toggle">
-                        <label class="radio-label">
-                            <input type="radio" name="teacher_type" value="GPT" checked onchange="handleTypeChange('reg')"> GPT (6-8)
+                <!-- ದೊಡ್ಡ PST / GPT ಆಯ್ಕೆ ಬಾಕ್ಸ್ -->
+                <div class="form-group">
+                    <label>ಶಿಕ್ಷಕರ ಶ್ರೇಣಿ ಆಯ್ಕೆ ಮಾಡಿ (Select Teacher Type) *</label>
+                    <div class="type-selector-grid">
+                        <label class="type-card">
+                            <input type="radio" name="teacher_type" value="GPT" checked onchange="handleTypeChange('reg')">
+                            <span class="type-box">GPT (6-8)</span>
                         </label>
-                        <label class="radio-label">
-                            <input type="radio" name="teacher_type" value="PST" onchange="handleTypeChange('reg')"> PST (1-5)
+                        <label class="type-card">
+                            <input type="radio" name="teacher_type" value="PST" onchange="handleTypeChange('reg')">
+                            <span class="type-box">PST (1-5)</span>
                         </label>
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label>ಶಿಕ್ಷಕರ ಹೆಸರು (Teacher Name) *</label>
-                    <input type="text" id="teacher_name" required placeholder="ಹೆಸರನ್ನು ನಮೂದಿಸಿ">
+                    <input type="text" id="teacher_name" required placeholder="ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಿರಿ">
                 </div>
 
                 <div class="form-group">
                     <label>ವಾಟ್ಸಾಪ್ ಸಂಖ್ಯೆ (WhatsApp Number) *</label>
-                    <input type="tel" id="whatsapp" required pattern="[0-9]{10}" maxlength="10" placeholder="10 Digit Mobile Number">
+                    <input type="tel" id="whatsapp" required pattern="[0-9]{10}" maxlength="10" placeholder="10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ">
                 </div>
 
                 <div class="form-group">
-                    <label>ಪ್ರಸ್ತುತ ಶಾಲೆಯ ಹೆಸರು ಮತ್ತು ಕ್ಲಸ್ಟರ್ (Current School Name & Cluster) *</label>
-                    <input type="text" id="current_school" required placeholder="ಶಾಲೆಯ ಹೆಸರು">
+                    <label>ಪ್ರಸ್ತುತ ಶಾಲೆ / ಕ್ಲಸ್ಟರ್ (Current School / Cluster) *</label>
+                    <input type="text" id="current_school" required placeholder="ಶಾಲೆಯ ಹೆಸರು ಬರೆಯಿರಿ">
                 </div>
 
                 <div class="form-group">
-                    <label>ಬ್ಯಾಚ್ ವರ್ಷ (Batch Year)</label>
-                    <input type="number" id="batch_year" min="1990" max="2030" placeholder="ಉದಾ: 2022 (Type Batch Year)">
+                    <label>ಬ್ಯಾಚ್ ವರ್ಷ (Batch Year: 2000 - 2025) *</label>
+                    <input type="number" id="batch_year" required min="2000" max="2025" placeholder="ಉದಾ: 2016 (2000 ರಿಂದ 2025)">
                 </div>
 
                 <div class="form-group">
                     <label>ಬೋಧನಾ ಮಾಧ್ಯಮ (Medium) *</label>
                     <select id="medium" required>
-                        <option value="Kannada">Kannada</option>
-                        <option value="English">English</option>
-                        <option value="Urdu">Urdu</option>
+                        <option value="Kannada">Kannada (ಕನ್ನಡ)</option>
+                        <option value="English">English (ಇಂಗ್ಲಿಷ್)</option>
+                        <option value="Urdu">Urdu (ಉರ್ದು)</option>
                     </select>
                 </div>
 
                 <div class="form-group">
                     <label>ವಿಷಯ (Subject) *</label>
-                    <select id="subject" required>
-                    </select>
+                    <select id="subject" required></select>
                 </div>
 
                 <div class="form-group">
@@ -99,73 +101,72 @@
                 </div>
 
                 <div class="form-group">
-                    <label>ಬಯಸುವ ತಾಲೂಕು (Preferred Taluk) *</label>
-                    <select id="preferred_taluk" required>
-                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select)</option>
+                    <label>ಬಯಸುವ ತಾಲೂಕು (Preferred Taluk)</label>
+                    <select id="preferred_taluk">
+                        <option value="All">ಎಲ್ಲಾ (All)</option>
                     </select>
                 </div>
 
-                <button type="submit" class="submit-btn">ನೋಂದಾಯಿಸಿ (Register)</button>
+                <button type="submit" class="submit-btn">ಸಲ್ಲಿಸಿ (Submit)</button>
             </form>
 
-            <!-- Registration aadamele mahiti mattu Delete button kanuva box -->
-            <div id="registered-preview" class="registered-box" style="display: none;">
-                <h3>✅ ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿದೆ! (Registered Details)</h3>
-                <div id="registered-details-content"></div>
-                <div style="display: flex; gap: 10px; margin-top: 12px;">
-                    <button type="button" class="search-go-btn" style="margin-top: 0;" onclick="switchTab('search')">🔍 ಹುಡುಕಿ (Search)</button>
-                    <button type="button" id="preview-delete-btn" style="background-color: #dc3545; color: white; border: none; padding: 11px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; flex: 1;">🗑️ ಅಳಿಸಿ (Delete)</button>
-                </div>
+            <!-- ನನ್ನ ನೋಂದಣಿಗಳು (My Entries) ಬಾಕ್ಸ್ -->
+            <div id="my-entries-section" class="my-entries-section" style="display: none;">
+                <h2 class="section-heading">ನನ್ನ ನೋಂದಣಿಗಳು (My Entries)</h2>
+                <div id="my-entries-list"></div>
             </div>
         </div>
 
-        <!-- 2. SEARCH TAB (Nimage bekada kramadalli) -->
+        <!-- 2. SEARCH TAB -->
         <div id="search-tab" class="tab-content">
             <div class="search-filters">
                 <div class="form-group">
-                    <label>1. ಶಿಕ್ಷಕರ ಶ್ರೇಣಿ (Teacher Type)</label>
+                    <label>ಶಿಕ್ಷಕರ ಶ್ರೇಣಿ (Teacher Type) *</label>
                     <select id="search_type" onchange="handleTypeChange('search')">
                         <option value="GPT">GPT (6-8)</option>
                         <option value="PST">PST (1-5)</option>
                     </select>
                 </div>
 
-                <div class="form-group" id="search-subject-wrapper">
-                    <label>2. ವಿಷಯ (Subject)</label>
-                    <select id="search_subject" onchange="filterData()">
-                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select Subject)</option>
-                    </select>
+                <div class="form-group">
+                    <label>ವಿಷಯ (Subject) *</label>
+                    <select id="search_subject" onchange="filterData()"></select>
                 </div>
 
                 <div class="form-group">
-                    <label>3. ಬೋಧನಾ ಮಾಧ್ಯಮ (Medium)</label>
+                    <label>ಬೋಧನಾ ಮಾಧ್ಯಮ (Medium)</label>
                     <select id="search_medium" onchange="filterData()">
                         <option value="">ಎಲ್ಲಾ ಮಾಧ್ಯಮ (All Mediums)</option>
-                        <option value="Kannada">Kannada</option>
-                        <option value="English">English</option>
-                        <option value="Urdu">Urdu</option>
+                        <option value="Kannada">Kannada (ಕನ್ನಡ)</option>
+                        <option value="English">English (ಇಂಗ್ಲಿಷ್)</option>
+                        <option value="Urdu">Urdu (ಉರ್ದು)</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label>4. ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಜಿಲ್ಲೆ (Your Current District)</label>
+                    <label>ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಜಿಲ್ಲೆ (Your Current District) *</label>
                     <select id="search_current" onchange="filterData()">
-                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select Your Current District)</option>
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select)</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label>5. ನೀವು ಬಯಸುವ ಜಿಲ್ಲೆ (Your Preferred District)</label>
+                    <label>ಬಯಸುವ ಜಿಲ್ಲೆ (Preferred District) *</label>
                     <select id="search_preferred" onchange="filterData()">
-                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select Your Preferred District)</option>
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ (Select)</option>
                     </select>
                 </div>
             </div>
 
+            <div id="results-header" class="section-heading" style="display: none;"></div>
             <div id="teachers-list" class="teachers-list">
-                <p style="text-align: center;">ಶಿಕ್ಷಕರನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...</p>
+                <p style="text-align:center; font-weight:bold; color:#555;">ದಯವಿಟ್ಟು ವಿಷಯ ಅಥವಾ ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ</p>
             </div>
         </div>
+    </div>
+
+    <div class="footer">
+        ಈ ಆಪ್ ಅನ್ನು GPT & PST ಶಿಕ್ಷಕರ ಪರಸ್ಪರ ವರ್ಗಾವಣೆಯ ಸಹಾಯಕ್ಕಾಗಿ ರಚಿಸಲಾಗಿದೆ. ಸಲಹೆ/ಸಹಾಯಕ್ಕಾಗಿ ಸಂಪರ್ಕಿಸಿ: <b>niyazsms@gmail.com</b>
     </div>
 
     <script src="app.js"></script>
